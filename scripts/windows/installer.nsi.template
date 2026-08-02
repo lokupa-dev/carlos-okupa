@@ -1,0 +1,33 @@
+; NSIS installer template for Carlos Okupa
+; Generated from installer.nsi.template by scripts/windows/create-nsis.sh
+; Replace @EXE_PATH@ and @VERSION@ when generating
+
+Name "Carlos Okupa @VERSION@"
+OutFile "@OUT_FILE@"
+InstallDir "$PROGRAMFILES\\Carlos Okupa"
+InstallDirRegKey HKLM "Software\\CarlosOkupa" "Install_Dir"
+RequestExecutionLevel user
+
+Page directory
+Page instfiles
+
+Section "Install"
+  SetOutPath "$INSTDIR"
+  File "@EXE_PATH@"
+  ; Optionally include resources, icons, license, etc.
+
+  WriteRegStr HKLM "Software\\CarlosOkupa" "Install_Dir" "$INSTDIR"
+
+  ; Create Start Menu shortcut
+  CreateDirectory "$SMPROGRAMS\\Carlos Okupa"
+  CreateShortCut "$SMPROGRAMS\\Carlos Okupa\\Carlos Okupa.lnk" "$INSTDIR\\CarlosOkupa.exe"
+
+SectionEnd
+
+Section "Uninstall"
+  Delete "$INSTDIR\\CarlosOkupa.exe"
+  Delete "$SMPROGRAMS\\Carlos Okupa\\Carlos Okupa.lnk"
+  RMDir "$SMPROGRAMS\\Carlos Okupa"
+  RMDir "$INSTDIR"
+  DeleteRegKey HKLM "Software\\CarlosOkupa"
+SectionEnd
